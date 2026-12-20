@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "contract_name": "search-docs-contract",
+  "tool_name": "search_docs",
+  "description": "Searches a local documentation index and returns ranked matches.",
+  "schema_summary": {
+    "input_root_type": "object",
+    "output_root_type": "object",
+    "fixture_count": 4
+  },
+  "summary": {
+    "fixtures_total": 4,
+    "fixtures_passed": 4,
+    "fixtures_failed": 0
+  },
+  "fixtures": [
+    {
+      "name": "happy-path-basic",
+      "expectation": "pass",
+      "input_error_count": 0,
+      "output_error_count": 0,
+      "passed": true,
+      "input_errors": [],
+      "output_errors": []
+    },
+    {
+      "name": "edge-path-minimal-input",
+      "expectation": "pass",
+      "input_error_count": 0,
+      "output_error_count": 0,
+      "passed": true,
+      "input_errors": [],
+      "output_errors": []
+    },
+    {
+      "name": "invalid-input-too-short-query",
+      "expectation": "fail_input",
+      "input_error_count": 1,
+      "output_error_count": 0,
+      "passed": true,
+      "input_errors": [
+        {
+          "path": "input.query",
+          "message": "Expected minimum length 3."
+        }
+      ],
+      "output_errors": []
+    },
+    {
+      "name": "invalid-output-score-range",
+      "expectation": "fail_output",
+      "input_error_count": 0,
+      "output_error_count": 1,
+      "passed": true,
+      "input_errors": [],
+      "output_errors": [
+        {
+          "path": "output.results[0].score",
+          "message": "Expected maximum value 1."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "contract_name": "search-docs-contract",
+  "tool_name": "search_docs",
+  "description": "Searches a local documentation index and returns ranked matches.",
+  "input_schema": {
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": { "type": "string", "minLength": 3, "maxLength": 120 },
+      "limit": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "include_snippets": { "type": "boolean" }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["results"],
+    "additionalProperties": false,
+    "properties": {
+      "results": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["title", "score", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "score": { "type": "number", "minimum": 0, "maximum": 1 },
+            "path": { "type": "string", "minLength": 5 }
+          }
+        }
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "name": "happy-path-basic",
+      "expectation": "pass",
+      "input": {
+        "query": "incident response",
+        "limit": 2,
+        "include_snippets": true
+      },
+      "output": {
+        "results": [
+          {
+            "title": "Incident Response Guide",
+            "score": 0.91,
+            "path": "docs/security/incident-response.md"
+          }
+        ]
+      }
+    },
+    {
+      "name": "edge-path-minimal-input",
+      "expectation": "pass",
+      "input": {
+        "query": "rbac"
+      },
+      "output": {
+        "results": [
+          {
+            "title": "RBAC Quickstart",
+            "score": 0.5,
+            "path": "docs/auth/rbac.md"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid-input-too-short-query",
+      "expectation": "fail_input",
+      "input": {
+        "query": "ok",
+        "limit": 2
+      },
+      "output": {
+        "results": [
+          {
+            "title": "Placeholder Result",
+            "score": 0.4,
+            "path": "docs/search/placeholder.md"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid-output-score-range",
+      "expectation": "fail_output",
+      "input": {
+        "query": "access reviews",
+        "limit": 1
+      },
+      "output": {
+        "results": [
+          {
+            "title": "Access Review Runbook",
+            "score": 1.7,
+            "path": "docs/iam/access-reviews.md"
+          }
+        ]
+      }
+    }
+  ]
+}
